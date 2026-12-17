@@ -30,3 +30,16 @@ GitHub で `news.js` を開き、鉛筆アイコンから編集します。`wind
 ロリポップへは index.html、style.css、news.js、news-view.js、translations.js、language.js と assets フォルダを同じ公開フォルダへアップロードしてください。
 
 中国語（簡体字）も言語プルダウンから選択できます。翻訳は translations.js の TAIHO_TRANSLATIONS_ZH、ニュースの中国語は title_zh / body_zh に記載します。未翻訳の記事は日本語で表示します。
+
+## ロリポップへの自動公開
+
+公開フォルダをバックアップしてから設定します。GitHub の Settings → Secrets and variables → Actions → Secrets に次の Repository secrets を登録してください。
+
+- FTP_HOST はロリポップのアカウント情報にある FTPS サーバー名（ホスト名のみ）
+- FTP_USER は FTP アカウント
+- FTP_PASSWORD は FTP パスワード
+- FTP_DIR は taiho1129.com の index.html がある FTP 上のパス（ルートの場合は /）
+
+Actions → Lolipop → Run workflow で main を選び、チェックなしで差分を確認します。サーバーだけで編集したニュースなどは公開前に GitHub に取り込んでください。次にチェックを入れて実行し、サイトの表示を確認します。Variables タブで Repository variable の LOLIPOP_AUTO を true にすると、以後 main の公開ファイル更新時に最新版を同期します。停止は false に変更します。
+
+明示的 FTPS（21番、証明書検証あり）を使用します。接続拒否時はロリポップの海外アクセス制限、FTP アクセス制限を確認してください。公開先の assets などのフォルダは事前に作成してください。GitHub と内容が異なる対象ファイルをすべて上書きします。削除は同期しません。途中失敗時は原因を解消して再実行してください。以前の版に戻すには該当変更を main で revert します。

@@ -1,0 +1,43 @@
+name: Lolipop
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: '本番に公開する（オフなら差分確認のみ）'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - style.css
+      - '*.js'
+      - assets/**
+      - robots.txt
+      - sitemap.xml
+permissions:
+  contents: read
+concurrency:
+  group: lolipop-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.LOLIPOP_AUTO == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: JavaScript の構文確認
+        run: |
+          for file in *.js; do node --check "$file"; done
+      - name: ロリポップ FTPS
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_DIR }}
+          PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+        run: python3 scripts/deploy.py
