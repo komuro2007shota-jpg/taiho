@@ -1,5 +1,5 @@
 window.TAIHO_TRANSLATIONS = {
-  "元祖塩ホルモン大豊｜郡山市大町の焼肉屋": "Taiho | Yakiniku in Omachi, Koriyama",
+  "元祖塩ホルモン大豊｜福島県郡山市大町の焼肉・ホルモン": "Taiho | Yakiniku in Omachi, Koriyama",
   "元祖塩ホルモン": "Original Salt-seasoned Horumon",
   "大豊": "TAIHO",
   "こだわり": "Our Story",
@@ -128,7 +128,7 @@ window.TAIHO_TRANSLATIONS = {
 };
 
 window.TAIHO_TRANSLATIONS_ZH = {
-  "元祖塩ホルモン大豊｜郡山市大町の焼肉屋": "元祖盐烤内脏大丰｜郡山市大町烤肉店",
+  "元祖塩ホルモン大豊｜福島県郡山市大町の焼肉・ホルモン": "元祖盐烤内脏大丰｜郡山市大町烤肉店",
   "元祖塩ホルモン": "元祖盐烤内脏",
   "大豊": "大丰",
   "こだわり": "关于我们",

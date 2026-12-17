@@ -10,10 +10,10 @@ html = re.sub(r'<link rel="stylesheet" href="style\.css(?:\?[^"]*)?">', lambda _
 for name in ['news.js', 'news-view.js', 'translations.js', 'language.js']:
     code = (root / name).read_text().replace('</script', '<\\/script')
     html = re.sub(r'<script src="' + re.escape(name) + r'(?:\?[^"]*)?" defer></script>', lambda _: '<script>\n' + code + '\n</script>', html)
-html = html.replace('assets/taiho-logo.jpg', 'data:image/jpeg;base64,' + base64.b64encode((root / 'assets/taiho-logo.jpg').read_bytes()).decode())
+html = html.replace('src="assets/taiho-logo.jpg', 'src="data:image/jpeg;base64,' + base64.b64encode((root / 'assets/taiho-logo.jpg').read_bytes()).decode())
 for name in ['taiho-preview.html', 'taiho-showa-preview.html']:
     (root.parent / name).write_text(html)
-files = ['README.md', 'index.html', 'style.css', 'news.js', 'news-view.js', 'translations.js', 'language.js', 'scripts/preview.py', 'assets/taiho-logo.jpg']
+files = ['README.md', 'robots.txt', 'sitemap.xml', 'index.html', 'style.css', 'news.js', 'news-view.js', 'translations.js', 'language.js', 'scripts/preview.py', 'assets/taiho-logo.jpg']
 for archive, prefix in [('taiho-preview.zip', 'taiho-preview'), ('taiho-saved.zip', 'taiho')]:
     with zipfile.ZipFile(root.parent / archive, 'w', zipfile.ZIP_DEFLATED) as z:
         for name in files:
